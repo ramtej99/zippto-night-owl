@@ -1,4 +1,9 @@
 # Zippto Night Owl — Analysis Report
+**Full Competition Report:** [Download / View Zippto Night Owl Final Report](reports/Zippto_Night_Owl_Final_Report.pdf)
+
+**Live Dashboard:** https://nightowl-zippto.streamlit.app/
+
+**Project Notebook:** [Analyse.ipynb](notebooks/Analyse.ipynb)
 
 ## Executive summary
 
@@ -101,14 +106,36 @@ Hyderabad has the most negative night contribution per order. Hyderabad and Guru
 - Difference: **0.0966** orders per assigned user.
 - 95% confidence interval: **0.0670 to 0.1262**.
 - Welch-test p-value: **1.66 × 10⁻¹⁰**.
-- The assignment counts are close, but a full baseline-covariate balance test was not completed; this should be stated as a limitation rather than claiming complete randomisation validation.
+- The city-level assignment distribution showed no statistically significant imbalance (p = 0.4925). However, a complete baseline-covariate balance assessment was not completed. Therefore, randomisation appears balanced on the observed city dimension, but full baseline balance cannot be conclusively established.
 - The lift is primarily frequency-led: conversion changed only from 21.175% to 21.528%.
 - The weekly treatment-control gap narrowed over the observed weeks and reached near parity in the final week. This is consistent with possible novelty-effect attenuation, but does not prove novelty decay.
 - Commercial interpretation: the promotion increases night order frequency but makes unit economics materially worse. Do not roll it out broadly without a redesigned offer and incremental-margin guardrails.
 
 ## M5 — Dashboard
 
-The Streamlit dashboard supports city, week and hour-band filters; headline orders, GMV, AOV and contribution metrics; Night-vs-Day comparison; city profitability; weekly trends; and order-level drill-down. The dashboard uses the cleaned since-launch export.
+Live dashboard: https://nightowl-zippto.streamlit.app/
+
+The Streamlit dashboard provides an interactive view of Zippto's since-launch grocery delivery performance.
+
+Dashboard features
+
+KPI cards for total orders, GMV, AOV, contribution margin per order, night order share, on-time delivery and night repeat rate.
+
+Filters for city, week, hour band and experiment group.
+
+Night-versus-Day performance comparison.
+
+City-wise contribution-margin analysis.
+
+Weekly order trend visualisation.
+
+Order-level and customer-level drill-down.
+
+Experiment performance view, with overall assigned-user denominators retained.
+
+Experiment filter limitation: Overall experiment comparisons should be interpreted with All Cities selected unless the assigned-user denominator and night-order population are both filtered using reliable customer-city mapping.
+
+The dashboard is intended for interactive exploration. Final reported figures in this document are based on the validated notebook calculations and cleaned analysis dataset.
 
 ## M6 — CFO recommendation
 
@@ -134,3 +161,5 @@ One AI-generated step initially used an incorrect ZIP path and referenced a vari
 - A complete experiment baseline-covariate balance assessment was not completed.
 - Weekly lift attenuation is suggestive, not proof of a novelty effect.
 - Results depend on the supplied rider-cost schedule and fixed night-store cost assumptions.
+- City-filtered experiment comparisons should not be interpreted unless both assigned users and night orders use the same verified city population.
+- The four-week demand forecast is a planning estimate. The supplied dataset does not provide verified actuals for the complete forecast window, so out-of-sample forecast accuracy cannot be confirmed.
